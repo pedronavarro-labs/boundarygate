@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "boundarygate"
+version = "0.1.0"
+description = "Fail-closed MCP stdio enforcement proxy with tool-surface pinning, action-bound one-time approvals, and tamper-evident session evidence."
+readme = "README.md"
+license = { file = "LICENSE" }
+authors = [{ name = "Pedro Navarro" }]
+keywords = [
+  "ai-agents",
+  "mcp",
+  "model-context-protocol",
+  "security",
+  "least-privilege",
+  "proxy",
+  "assurance",
+  "audit-log",
+]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Security",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+boundarygate = "boundarygate.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
