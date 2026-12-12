@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "subject": "workload://demo/support-agent",
+  "defaults": {
+    "fail_on_list_changed": false,
+    "block_added_tools": true,
+    "block_modified_tools": true,
+    "require_approval_for_effects": ["write", "delete", "execute", "admin", "network"],
+    "default_approval_ttl_seconds": 300,
+    "max_calls_per_session": 50
+  },
+  "blocked_tools": ["delete_file"],
+  "tools": {
+    "read_file": {
+      "operation": "read",
+      "effects": ["read"],
+      "approval": "none",
+      "arguments": {
+        "deny_unknown_keys": true,
+        "rules": {
+          "path": {
+            "type": "string",
+            "allowed_prefixes": ["docs/"],
+            "forbid_path_traversal": true,
+            "max_length": 256
+          }
+        }
+      }
+    },
+    "create_issue": {
+      "operation": "write",
+      "effects": ["write"],
+      "approval": "required",
+      "arguments": {
+        "deny_unknown_keys": true,
+        "rules": {
+          "repo": {
+            "type": "string",
+            "enum": ["demo/support"]
+          },
+          "title": {
+            "type": "string",
+            "min_length": 1,
+            "max_length": 200
+          },
+          "body": {
+            "type": "string",
+            "max_length": 4000
+          }
+        }
+      }
+    }
+  }
+}

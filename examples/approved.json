@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "tools": [
+    {
+      "name": "read_file",
+      "description": "Read a file from the approved workspace.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "path": {
+            "type": "string"
+          }
+        },
+        "required": ["path"],
+        "additionalProperties": false
+      },
+      "declaredEffects": ["read"]
+    },
+    {
+      "name": "create_issue",
+      "description": "Create an issue in the approved support repository.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {"type": "string"},
+          "title": {"type": "string"},
+          "body": {"type": "string"}
+        },
+        "required": ["repo", "title", "body"],
+        "additionalProperties": false
+      },
+      "declaredEffects": ["write"]
+    }
+  ]
+}
